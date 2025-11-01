@@ -1,0 +1,225 @@
+Full-Stack Internship Assessment
+Topic: Health Program & Medicine Tracker
+Build a functional and responsive Health Program & Medication Tracker system using:
+Frontend: Next.js with TypeScript
+Backend: PHP (Laravel) or NestJS
+Database: PostgreSQL
+The system should allow healthcare staff to manage patient enrollments, track program sessions, and monitor prescribed medications. The goal is to assess your full-stack skills, logical thinking, and ability to implement real-world healthcare workflows.
+Problem to Statement
+In healthcare settings, patients are enrolled in programs such as mental health support, vaccination schedules, or diabetes management. Each program may include:
+Sessions: one-on-one, group discussions, or consultations at defined intervals (daily, weekly, monthly)
+Prescriptions: medications to be taken on specific schedules
+Currently, tracking patient participation and medication adherence is often manual, which can result in missed sessions, duplicate medication dispensation, or incomplete treatment records.
+Key Features
+1. Login & Roles
+Admin: manage users, programs, patients, and medications.
+Healthcare Staff: manage assigned patients, record session attendance, dispense medications.
+Guest: view public health programs only (no access to patient data).
+2. Program Management ( Admin) :
+Admins can create and manage programs.
+Define program components: sessions, consultations, group discussions.
+Assign medications as part of the program.
+Specify frequency for sessions and prescriptions (daily, weekly, monthly).
+3. Patient Enrollment & Tracking:
+Enroll patients into programs.
+Track attendance for each session: attended, missed, or canceled with a reason.
+Track medication dispensation, ensuring:
+
+
+Patient ’s daily medications cannot be collected more than once per day
+Patient’s monthly medications cannot be collected more than once per month
+Display upcoming sessions and medication schedules.
+⇒ The system should prevent duplicate medicine collection, track program adherence, and allow staff to record patient interactions efficiently.
+⇒ Each medicine entry should include:
+
+Name.
+Dose.
+Frequency (daily, monthly, etc.).
+Assigned patient.
+Date collected.
+
+4. Optional Bonus Features
+Status badges (ongoing, completed, missed)
+Alerts for overdue sessions or medicine collections
+Export patient progress reports (CSV)
+Activity logs / audit trail
+Dark mode toggle
+Simple charts for progress tracking (sessions completed, adherence rates)
+Technical Requirements
+Frontend: Next.js with typescript.
+Backend: PHP (Laravel) or Nest js.
+Database: PostgreSQL.
+Store authentication tokens securely.
+Ensure responsive design.
+Clear, modular code structure for maintainability.
+Implement role-based access control.
+Logical Challenges
+Prevent duplicate medicine collection based on daily/monthly schedule
+Track patient program progress and flag missed sessions
+Filter and sort patients by program, progress, and adherence
+Optional: dynamic RBAC for future roles
+Submission: EOD Monday, 3rd November 2025
+Submission Instructions
+Upload your code to a public GitHub repository.
+Include a README.md with:
+
+
+Setup instructions (frontend + backend).
+Implementation details and assumptions made.
+RBAC handling explanation.
+Database schema or seed data.
+Bonus features implemented (if any).
+
+
+Send the GitHub repository link via email to careers@efiche.africa with subject line “ “Internship Submission – [Your Name]”
+
+
+Frontend UI/UX Specification (Next.js + TypeScript)
+
+Design system
+- Colors: blue/white light mode, charcoal/ink dark mode; semantic accents (green success, yellow warning, red danger, gray neutral)
+- Corner radius: 6px throughout (cards, inputs, buttons, badges)
+- Icons: modern outline icons for navigation and actions
+- Badges: color-coded by status (Active=green, Inactive=gray, Scheduled=green, Today=yellow, Overdue=red)
+- Typography: clear hierarchy for headings, labels, and body text
+- Responsive: desktop → tablet → mobile with adaptive layouts
+
+1. Login/Authentication page
+Layout & Visual
+- Centered auth card (max-width 400px) on subtle blue-tinted background (light) or deep charcoal (dark)
+- Card with 6px radius and subtle shadow
+
+Components
+- App logo/medical cross icon and “HealthTrack” title
+- Heading: “Sign In” + subtitle
+- Inputs: email, password (with leading icons)
+- Row: “Remember me” checkbox (left), “Forgot password?” link (right)
+- Primary button: full-width blue “Sign In”
+- Footer helper: “Don’t have an account? Contact admin”
+
+Interactions & Flow
+- Validate credentials; resolve role (Admin/Healthcare Staff/Guest)
+- Redirect to role-appropriate dashboard
+- Inline error states on invalid input; loading spinner on submit
+
+2. Admin Dashboard (overview)
+Layout
+- Sidebar (240px) left; main content right
+- Sidebar dark surface; active nav highlighted with blue pill (6px radius)
+
+Sidebar
+- Logo/name, nav items with icons: Dashboard, Programs, Sessions, Patients, Medications, Attendance, Settings
+- User profile section at bottom with avatar, name, role badge; Logout
+
+Main content
+- Top: 4 metric cards
+  - Total Programs (folder icon, green accent)
+  - Active Patients (user icon, blue accent)
+  - Pending Medications (pill icon, yellow accent)
+  - Overdue Sessions (calendar icon, red accent)
+  - Each shows large value, delta indicator underneath
+- Middle split
+  - Left (60%): Recent Activity feed (icon, description, timestamp, status badge)
+  - Right (40%): Upcoming Sessions (list of next 5, color-coded), Quick Actions (Add Program, Enroll Patient, Record Medication)
+- Bottom: Programs Overview Chart (bar chart; enrollment per program)
+
+Interactions
+- Hover elevation on cards; clicking metrics drills down
+- Activity items link to detail; smooth transitions
+
+3. Program Management page
+Header
+- Title: “Health Programs”
+- Center search input
+- Right: “Add New Program” (blue + plus icon)
+
+Filters
+- Program Type dropdown; Status dropdown; Created Date range picker; “Clear Filters” text button
+
+Table
+- Columns: Program Name (clickable), Type (icon), Description (truncated), Total Patients, Status (badge), Created Date, Actions (kebab)
+- Row striping; sortable headers; pagination (“Showing 1–10 of N”)
+
+Actions menu
+- Edit, View Details, Activate/Deactivate, Delete (red)
+
+Add/Edit modal
+- Fields: Name, Type (with icons), Description (textarea), Status toggle
+- Footer: Cancel (outline), Save (primary)
+
+4. Session Management page
+Header
+- Title: “Program Sessions”
+- Tabs: All Sessions | Daily | Weekly | Monthly
+- Right: “Schedule Session” (calendar icon)
+- View toggle: Card View / Calendar View
+
+Cards grid (responsive)
+- Each card: Program name (with type icon), Frequency badge (Daily blue, Weekly green, Monthly teal), Date/Time, Location, Enrolled count, Status badge (Scheduled/In Progress/Completed), kebab menu
+- Visuals: 6px radius, subtle border, hover elevation, 4px colored left border by frequency
+
+Calendar view
+- Month grid with session dots; selecting a date shows day’s sessions in a sidebar
+
+Schedule Session modal
+- Program select, Date & Time picker, Frequency radio (Daily/Weekly/Monthly), Location, Notes, Enrolled Patients (multi-select), Save
+
+5. Patient Enrollment page
+Tabs
+- All Patients | Enroll Patient
+
+All Patients
+- Header: search, Program filter, Export (download icon)
+- Patient cards (grid): avatar/initials, name + ID, contact (email/phone), program badges, status (Active/Inactive), “View Details” button
+- Details sidebar (on click): tabs Overview | Programs | Medications | Attendance with quick actions (Enroll in Program, Record Medication, Mark Attendance)
+
+Enroll Patient
+- Two-column form
+  - Left: Full Name, DOB, Gender, Contact Number, Email, Address, Emergency Contact
+  - Right: Select Program, Enrollment Date (default today), Assigned Staff, Medical Notes, Upload Documents (drag & drop)
+- Footer: Cancel, Enroll Patient (primary)
+
+6. Medication Dispensation page
+Header
+- Title: “Medication Tracking”; Date range picker; “Record Dispensation” (pill icon)
+
+Alert banner (conditional)
+- Red banner: “X medications overdue for dispensation” + link to details
+
+Table
+- Columns: Patient (avatar, clickable), Program (icon), Medication Name, Dosage, Schedule, Last Dispensed, Next Due (with color-coded urgency), Status (Dispensed/Pending/Overdue), Actions (“Dispense Now”)
+
+Duplicate prevention
+- Recently dispensed rows show light blue info background with tooltip “Dispensed N hours ago – duplicate prevention active”
+
+Record Dispensation modal
+- Patient autocomplete, Program (auto-populated), Medication (scoped to program), Dosage (pre-filled, editable), Date & Time (default now), Notes, Dispensed By (read-only current user), Confirm
+- Warning if duplicate window: yellow notice with Confirm Anyway/Cancel
+
+Medication history sidebar
+- Patient info; timeline of dispensations (name, dosage, datetime, user, notes) with on-time (green) vs late (red) markers
+
+7. Attendance Tracking page
+Header
+- Title: “Session Attendance”; Date picker (default today); Program filter; “Mark Attendance” (checkmark icon)
+
+Session list (expandable)
+- Card: Program + time, location, summary “A/B attended” with progress bar; expand arrow
+- Expanded view: table with Patient, Enrollment ID, Contact, Attendance Status (Present/Absent/Late/Excused badges), Check‑in Time, Actions (status dropdown)
+
+Bulk/quick actions
+- Above table: Mark All Present, Mark All Absent, patient search
+
+Mark Attendance modal
+- Select Session; list with checkboxes and per-patient status dropdown + optional notes; Save Attendance
+
+Statistics
+- Side card: overall attendance rate (circular progress), breakdown by program (mini bars), most attended program, trend (last 7 days line)
+
+Common UI elements
+- Top bar: logo (left), page title (center), right-side notifications (with unread dot), theme toggle (sun/moon), user avatar menu
+- Notifications: list of alerts (medication overdue, session soon, new enrollment) with icons/timestamps; Mark all as read
+- Theme toggle: smooth light/dark transitions preserving contrast and semantic colors
+- Loading: skeletons for tables/cards (6px radius), button spinners inline
+- Empty states: illustration/icon, message (“No programs found”), CTA (“Create Your First Program”)
+- Responsive: collapsible sidebar on mobile; tables to stacked cards; touch targets ≥44px
